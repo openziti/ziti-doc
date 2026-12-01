@@ -1,10 +1,12 @@
 # Available metrics
 
-Metrics are reported to the log files, locale in /var/log/ziti by default.  There are 2 primary log files for metrics, utilization-metrics.log and utilization-usage.log.  These logs may be shipped to various reporting systems for easier visibility and monitoring.
+Metrics are reported to the log files, located in `/var/log/ziti` by default. There are two primary log files for
+metrics, `utilization-metrics.log` and `utilization-usage.log`. These logs may be shipped to various reporting
+systems for easier visibility and monitoring.
 
 | Metric | Type | Source | Description|
 |------------------------|-----------|------------|-----------------------------------------------------------------------------------------------------|
-|api-session.create | Histogram | controller | Time to create api sessions|
+|api-session.create | Histogram | controller | Time to create API sessions|
 |api.session.enforcer.run | Timer | controller | How long it takes the API Session policy enforcer to run|
 |bolt.open_read_txs | Gauge | controller | Current number of open bbolt read transactions|
 |ctrl.latency | Histogram | controller | Per control channel latency|
@@ -14,14 +16,14 @@ Metrics are reported to the log files, locale in /var/log/ziti by default.  Ther
 |ctrl.rx.msgsize | Histogram | controller | Per control channel receive message size distribution|
 |ctrl.tx.bytesrate | Meter | controller | Per control channel send data rate|
 |ctrl.tx.msgrate | Meter | controller | Per control channel send message rate|
-|ctrl.tx.msgsize | Histogram | controller | Per control channel send messsage size distribution|
-|edge.invalid_api_tokens | Meter | router | Number of invalid API Session token encountered|
-|edge.invalid_api_tokens_during_sync | Meter | router | Number of invalid API Session token encountered while a sync is in progress|
+|ctrl.tx.msgsize | Histogram | controller | Per control channel send message size distribution|
+|edge.invalid_api_tokens | Meter | router | Number of invalid API Session tokens encountered|
+|edge.invalid_api_tokens_during_sync | Meter | router | Number of invalid API Session tokens encountered while a sync is in progress|
 |egress.rx.bytesrate | Meter | router | Data rate of data received via xgress, originating from terminators. Per router.|
 |egress.rx.msgrate | Meter | router | Message rate of data received via xgress, originating from terminators. Per router.|
 |egress.rx.msgsize | Histogram | router | Message size distribution of data received via xgress, originating from terminators. Per router.|
-|egress.tx.bytesrate | Meter | router | Data rate of data sent via xgress originating from terminators. Per router.|
-|egress.tx.msgrate | Meter | router | Message rate of data sent via xgress originating from terminators. Per router.|
+|egress.tx.bytesrate | Meter | router | Data rate of data sent via xgress, originating from terminators. Per router.|
+|egress.tx.msgrate | Meter | router | Message rate of data sent via xgress, originating from terminators. Per router.|
 |egress.tx.msgsize | Histogram | router | Message size distribution of data sent via xgress, originating from terminators. Per router.|
 |eventual.events | Gauge | controller | Number of background events pending processing|
 |fabric.rx.bytesrate | Meter | router | Data rate of data received from fabric links|
@@ -30,13 +32,13 @@ Metrics are reported to the log files, locale in /var/log/ziti by default.  Ther
 |fabric.tx.bytesrate | Meter | router | Data rate of data sent on fabric links|
 |fabric.tx.msgrate | Meter | router | Message rate of data sent on fabric links|
 |fabric.tx.msgsize | Histogram | router | Message size distribution of data sent on fabric links|
-|identity.refresh | Meter | controller | How often an identity is marked, indicating that they need a full refresh of their service list|
-|identity.update-sdk-info | Histogram | controller | Time to update identity sdk info|
+|identity.refresh | Meter | controller | How often an identity is marked, indicating that it needs a full refresh of its service list|
+|identity.update-sdk-info | Histogram | controller | Time to update identity SDK info|
 |ingress.rx.bytesrate | Meter | router | Data rate of data received via xgress, originating from initiators. Per router.|
 |ingress.rx.msgrate | Meter | router | Message rate of data received via xgress, originating from initiators. Per router.|
 |ingress.rx.msgsize | Histogram | router | Message size distribution of data received via xgress, originating from initiators. Per router.|
-|ingress.tx.bytesrate | Meter | router | Data rate of data sent via xgress originating from initiators. Per router.|
-|ingress.tx.msgrate | Meter | router | Message rate of data sent via xgress originating from initiators. Per router.|
+|ingress.tx.bytesrate | Meter | router | Data rate of data sent via xgress, originating from initiators. Per router.|
+|ingress.tx.msgrate | Meter | router | Message rate of data sent via xgress, originating from initiators. Per router.|
 |ingress.tx.msgsize | Histogram | router | Message size distribution of data sent via xgress, originating from initiators. Per router.|
 |link.latency | Histogram | controller | Per link latency in nanoseconds|
 |link.queue_time | Histogram | controller | Per link queue time (between send and write to wire)|
@@ -45,7 +47,7 @@ Metrics are reported to the log files, locale in /var/log/ziti by default.  Ther
 |link.rx.msgsize | Histogram | controller | Per link receive message size distribution|
 |link.tx.bytesrate | Meter | controller | Per link send data rate|
 |link.tx.msgrate | Meter | controller | Per link send message rate|
-|link.tx.msgsize | Histogram | controller | Per link send messsage size distribution|
+|link.tx.msgsize | Histogram | controller | Per link send message size distribution|
 |service.policy.enforcer.run | Timer | controller | How long it takes the service policy enforcer to run|
 |service.policy.enforcer.run.deletes | Meter | controller | How many sessions are deleted by the service policy enforcer|
 |services.list | Histogram | controller | Time to list services|
