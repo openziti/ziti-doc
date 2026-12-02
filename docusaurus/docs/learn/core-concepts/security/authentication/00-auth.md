@@ -8,11 +8,11 @@ API requests to access services and manage the network.
 
 OpenZiti supports two authentication systems:
 
-- **[OIDC Authentication](10-oidc.md)** - the current, preferred authentication system. The controller acts as an
+- **[OIDC Authentication](10-oidc.md)**: the current, preferred authentication system. The controller acts as an
   [OpenID Connect](https://openid.net/connect/) provider. Clients authenticate through a PKCE flow and receive
   standard JWT access, ID, and refresh tokens. All new clients and SDKs use OIDC authentication.
 
-- **[Legacy Authentication](./20-legacy-auth.md)** - the original authentication system. Clients submit credentials
+- **[Legacy Authentication](./20-legacy-auth.md)**: the original authentication system. Clients submit credentials
   directly to the Edge Client or Edge Management API and receive an opaque `zt-session` token. Legacy authentication is
   **deprecated** and will be removed in a future release. Existing clients should migrate to OIDC.
 
@@ -46,10 +46,10 @@ authentication flows.
 
 Primary authentication factors include:
 
-- **x509 certificates** - the client presents a TLS client certificate associated with an [Identity](80-identities.md)
-- **External JWTs** - the client presents a JWT issued by a configured
-  [External JWT Signer](70-external-jwt-signers.mdx)
-- **Username/password** - the client submits a username and password stored in the internal UPDB authenticator
+- **X.509 certificates**: the client presents a TLS client certificate associated with an [Identity](80-identities.md).
+- **External JWTs**: the client presents a JWT issued by a configured
+  [External JWT Signer](70-external-jwt-signers.mdx).
+- **Username/password**: the client submits a username and password stored in the internal UPDB authenticator.
 
 Valid primary authentication methods for an [Identity](80-identities.md) are controlled by its
 [Authentication Policy](50-authentication-policies.md). If no
@@ -61,7 +61,7 @@ Valid primary authentication methods for an [Identity](80-identities.md) are con
 Some primary authentication mechanisms require per-identity credentials to be stored on the controller. These
 credentials are stored as **authenticators** and are associated with the identity that owns them.
 
-- **x509 certificate** authenticators are created through the [enrollment](../enrollment.mdx) process.
+- **X.509 certificate** authenticators are created through the [enrollment](../enrollment.mdx) process.
 - **Username/password** authenticators are managed through [password management](95-password-management.md) and
   [certificate management](60-certificate-management.md).
 - **External JWT** authentication does not use an authenticator. Instead, the identity is matched at authentication
@@ -89,9 +89,9 @@ authentication. The client must satisfy all outstanding queries before becoming 
 
 Supported secondary authentication factors:
 
-- **TOTP** - a time-based one-time password from an authenticator app (Google Authenticator, Authy, etc.)
-- **External JWT** - a JWT from a required [External JWT Signer](70-external-jwt-signers.mdx) that must be
-  present on every request
+- **TOTP**: a time-based one-time password from an authenticator app (Google Authenticator, Authy, etc.).
+- **External JWT**: a JWT from a required [External JWT Signer](70-external-jwt-signers.mdx) that must be
+  present on every request.
 
 Secondary factors are configured per-identity through [Authentication Policies](50-authentication-policies.md).
 
@@ -101,8 +101,8 @@ After successful authentication, the controller issues a security token represen
 token is used to authorize all subsequent requests. The format of the token differs between OIDC and legacy
 authentication:
 
-- In **OIDC authentication**, the token is a standard JWT access token provided in the `Authorization: Bearer` header
-- In **legacy authentication**, the token is an opaque UUID provided in the `zt-session` header
+- In **OIDC authentication**, the token is a standard JWT access token provided in the `Authorization: Bearer` header.
+- In **legacy authentication**, the token is an opaque UUID provided in the `zt-session` header.
 
 API Sessions have configurable timeouts and are removed on logout, administrative action, or expiry. See the
 [Sessions](../sessions.md) documentation for details on API Session lifecycle and data removal behavior.
