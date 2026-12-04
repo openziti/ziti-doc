@@ -4,7 +4,7 @@ sidebar_position: 40
 
 # API session certificates
 
-API Session Certificates are ephemeral, short-lived x509 certificates that can be created through a CSR process
+API Session Certificates are ephemeral, short-lived X.509 certificates that can be created through a CSR process
 after an API Session is [fully authenticated](../sessions.md#full-vs-partial-authentication).
 
 ## Lifecycle and scope
@@ -20,10 +20,10 @@ that created them. Attempting to use an API Session Certificate to connect to an
 
 ## Use
 
-API Session Certificates are useful for identities that do not use x509 certificates as a primary
+API Session Certificates are useful for identities that do not use X.509 certificates as a primary
 authentication mechanism.
-API Sessions that use x509 certificates during primary authentication can use that certificate for connections to
-edge routers. For non-x509 primary authentication mechanisms (JWT, UPDB, etc.), API Session Certificates must be
+API Sessions that use X.509 certificates during primary authentication can use that certificate for connections to
+edge routers. For non-X.509 primary authentication mechanisms (JWT, UPDB, etc.), API Session Certificates must be
 used as no certificates will be available for use to connect to edge routers.
 
 ## Creation

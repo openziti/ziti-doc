@@ -10,8 +10,8 @@ CAs. Creation, distribution, renewal, and revocation of client certificates must
 by the external CA.
 OpenZiti trusts certificates signed by a registered 3rd-party CA but has no ability to revoke them.
 
-3rd-party CAs represent x509 certificate chains that have the `CA:true` constraint. It is worth noting
-that adding an x509 certificate as a 3rd-party CA will treat it as a trust anchor even if it is an intermediate CA.
+3rd-party CAs represent X.509 certificate chains that have the `CA:true` constraint. It is worth noting
+that adding an X.509 certificate as a 3rd-party CA will treat it as a trust anchor even if it is an intermediate CA.
 3rd-party CAs validate partial chains back to a registered 3rd-party CA. If full chain validation is required, ensure
 that the root CA is added as a 3rd-party CA and ensure authenticating clients provide their client certificate in
 index zero and any required intermediate certificates afterwards.
@@ -24,7 +24,7 @@ index zero and any required intermediate certificates afterwards.
   [Auto CA Enrollment](../enrollment.mdx#auto-ca-enrollment).
 - Allows clients to enroll pre-created identities. See [OTT CA Enrollment](../enrollment.mdx#ott-ca-enrollment).
 - Allows clients to map to pre-created identities using `externalId` and
-  [x509 claims](#external-id-and-x509-claims).
+  [X.509 claims](#external-id-and-x509-claims).
 
 ## Create
 
@@ -39,8 +39,8 @@ certificates will be validated. The following fields configure client authentica
   presents both the enrollment JWT and their CA-signed certificate to complete enrollment. See
   [OTT CA Enrollment](../enrollment.mdx#ott-ca-enrollment).
 - `isAuthEnabled`: allows already-enrolled clients with certificates signed by this CA to authenticate.
-- `externalIdClaim`: configuration used to pull values out of the x509 client certificate used to match identity
-  `externalId`. See [External ID and x509 claims](#external-id-and-x509-claims).
+- `externalIdClaim`: configuration used to pull values out of the X.509 client certificate used to match identity
+  `externalId`. See [External ID and X.509 claims](#external-id-and-x509-claims).
 
 For [Auto CA Enrollment](../enrollment.mdx#auto-ca-enrollment), an identity is created on first authentication.
 The following fields allow configuration of newly created identities:
@@ -58,7 +58,7 @@ The following fields relate to [verification](#verification):
 All other fields are for informational purposes:
 
 - `name`: the name of the given CA.
-- `fingerprint`: read only field of the sha1 fingerprint of the provided x509 certificate.
+- `fingerprint`: read only field of the sha1 fingerprint of the provided X.509 certificate.
 - `certPem`: PEM encoded version of the CA.
 
 ## Verification
@@ -89,7 +89,7 @@ required.
 ### Edge Management API
 
 The [Edge Management API](../../../../reference/developer/api/index.mdx#edge-management-api) accepts an `id` in the
-URL path and x509 certificate PEM as the body:
+URL path and X.509 certificate PEM as the body:
 
 `POST /edge/management/v1/cas/<id>/verify`
 
@@ -101,29 +101,29 @@ HMUfpIBvFSDJ3gyICh3WZlXi/EjJKSZp4A==
 —–END CERTIFICATE—–
 ```
 
-## External ID and x509 claims
+## External ID and X.509 claims
 
-The base set of capabilities of x509 certificates do not allow the inclusion of custom private claims. OpenZiti
+The base set of capabilities of X.509 certificates do not allow the inclusion of custom private claims. OpenZiti
 internally uses [x509-claims](https://github.com/openziti/x509-claims) to allow claims data to be parsed from SANs
 and other fields. An example of this in other projects is [SPIFFE](https://spiffe.io/). SPIFFE defines
 [SPIFFE IDs](https://spiffe.io/docs/latest/spiffe-about/spiffe-concepts/#spiffe-id) which are stored in
 [SVIDs](https://spiffe.io/docs/latest/spiffe-about/spiffe-concepts/#spiffe-verifiable-identity-document-svid).
 
-3rd-party CAs support defining a set of x509 claims configuration that allows a claim to be matched to an identity
-`externalId`. The configuration is contained in an object in the field `externalIdClaim`. When not defined, x509
+3rd-party CAs support defining a set of X.509 claims configuration that allows a claim to be matched to an identity
+`externalId`. The configuration is contained in an object in the field `externalIdClaim`. When not defined, X.509
 client certificate authentication attempts to find an Identity that is tied to an
-[Authenticator](00-auth.md#authenticators) by matching the raw certificate body. Using x509 claims, the client is
+[Authenticator](00-auth.md#authenticators) by matching the raw certificate body. Using X.509 claims, the client is
 matched by the Identity `externalId` value. This match is case-sensitive.
 
-This distinction matters when certificates need to be reissued. Without x509 claims, a reissued certificate has a
+This distinction matters when certificates need to be reissued. Without X.509 claims, a reissued certificate has a
 different raw body and will not match the existing Authenticator, requiring the Identity to re-enroll with the new
-certificate. With x509 claims configured, authentication matches on specific claim values extracted from the
+certificate. With X.509 claims configured, authentication matches on specific claim values extracted from the
 certificate, such as a SPIFFE ID in a SAN URI, and the 3rd-party CA can issue a replacement certificate carrying
 the same claims without disrupting authentication.
 
 The fields under `externalIdClaim` are as follows:
 
-- `location`: defines which value(s) in an x509 certificate will be processed: `COMMON_NAME`, `SAN_URI`, `SAN_EMAIL`.
+- `location`: defines which value(s) in an X.509 certificate will be processed: `COMMON_NAME`, `SAN_URI`, `SAN_EMAIL`.
 - `matcher`: defines how values from `location` will be filtered: `ALL`, `PREFIX`, `SUFFIX`, `SCHEME`.
 - `matcherCriteria`: defines the `PREFIX`, `SUFFIX`, or `SCHEME` to look for based on `matcher`.
 - `parser`: defines how values from `location` filtered by `matcher` will be parsed: `NONE`, `SPLIT`.
@@ -167,12 +167,12 @@ ziti edge update ca myCa \
 
 ### Location, matcher, parser
 
-x509 claims are located, matched, and parsed. Location defines where the value(s) are sourced from, matching
+X.509 claims are located, matched, and parsed. Location defines where the value(s) are sourced from, matching
 filters, and parsing allows for a single value to yield multiple claims.
 
 #### Location
 
-Location configuration sources value(s) from the x509 certificate.
+Location configuration sources value(s) from the X.509 certificate.
 
 - `COMMON_NAME`: the common name of the certificate.
 - `SAN_URI`: SAN URI fields.

@@ -4,7 +4,7 @@ sidebar_position: 60
 
 # Certificate management
 
-Clients, routers, and the controller use x509 client and server certificates. Client authentication
+Clients, routers, and the controller use X.509 client and server certificates. Client authentication
 methods include certificates, but router and controller authentication always uses certificates.
 
 Clients and routers with certificates from the internal signer PKI may request new certificates.

@@ -53,7 +53,7 @@ An Authentication Policy is split into two separate major sections:
 The primary section enables or disables various authentication mechanisms used to establish the initial principal
 (identity) authenticating. A viable Authentication Policy must allow at least one primary authentication mechanism.
 
-- `cert`: x509 certificate based authentication.
+- `cert`: X.509 certificate based authentication.
 - `extJwt`: externally signed JWT bearer tokens.
 - `updb`: user/password database, which powers traditional username/password authentication.
 
@@ -61,7 +61,7 @@ The primary section enables or disables various authentication mechanisms used t
 
 Fields:
 
-- `allowed`: enables/disables x509 certificate authentication.
+- `allowed`: enables/disables X.509 certificate authentication.
 - `allowExpiredCerts`: allows expired client certificates to authenticate.
 
 When certificate authentication is `allowed`, client certificates issued by the OpenZiti PKI and any verified and
