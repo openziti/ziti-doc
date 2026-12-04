@@ -4,12 +4,12 @@ sidebar_position: 40
 
 # API session certificates
 
-API Session Certificates are ephemeral short-lived x509 certificates that can be created through a CSR process after
-an API Session is [fully authenticated](../sessions.md#full-vs-partial-authentication). 
+API Session Certificates are ephemeral, short-lived X.509 certificates that can be created through a CSR process
+after an API Session is [fully authenticated](../sessions.md#full-vs-partial-authentication).
 
 ## Lifecycle and scope
 
-The certificates are scoped by the "valid before" and "valid after" dates, in addition to the
+The certificates are scoped by the *valid before* and *valid after* dates, in addition to the
 API Session. If an [API Session](../sessions.md#api-session) is
 removed (expiration, logout, etc.) the API Session Certificates created by that API Session
 are no longer valid.
@@ -20,11 +20,11 @@ that created them. Attempting to use an API Session Certificate to connect to an
 
 ## Use
 
-API Session Certificates are useful for identities that do not use x509 certificates as a primary
-Authentication mechanism.
-API Sessions that use x509 certificates during primary authentication can use that  certificate for connections to
-Edge Routers. For non-x509 primary authentication mechanisms (JWT, UPDB, etc.) API Session Certificates must be used
-as no certificates will be available for use to connect to Edge Routers.
+API Session Certificates are useful for identities that do not use X.509 certificates as a primary
+authentication mechanism.
+API Sessions that use X.509 certificates during primary authentication can use that certificate for connections to
+edge routers. For non-X.509 primary authentication mechanisms (JWT, UPDB, etc.), API Session Certificates must be
+used as no certificates will be available for use to connect to edge routers.
 
 ## Creation
 
@@ -34,6 +34,7 @@ Sensitive fields such as key usage will be ignored. Additional OpenZiti-specific
 may be added.
 
 ### Request payload
+
 ```json
 {
   "csr": "-----BEGIN CERTIFICATE REQUEST-----\nMIICij...\n-----END CERTIFICATE REQUEST-----"
@@ -44,27 +45,27 @@ may be added.
 
 ```json
 {
-    "data": {
-        "_links": {
-            "self": {
-                "href": "./current-api-session/certificates/URjzX9U1U"
-            }
-        },
-        "id": "URjzX9U1U",
-        "cas": "\n-----BEGIN CERTIFICATE-----\nMII...\n-----END CERTIFICATE-----\n",
-        "certificate": "-----BEGIN CERTIFICATE-----\nMII...\n-----END CERTIFICATE-----\n"
+  "data": {
+    "_links": {
+      "self": {
+        "href": "./current-api-session/certificates/URjzX9U1U"
+      }
     },
-    "meta": {}
+    "id": "URjzX9U1U",
+    "cas": "\n-----BEGIN CERTIFICATE-----\nMII...\n-----END CERTIFICATE-----\n",
+    "certificate": "-----BEGIN CERTIFICATE-----\nMII...\n-----END CERTIFICATE-----\n"
+  },
+  "meta": {}
 }
 ```
 
 ## List and detail
 
-API Session Certificates for the current [API Session](../sessions.md#api-session) may be: 
+API Session Certificates for the current [API Session](../sessions.md#api-session) may be:
 
-- listed: `GET /edge/client/v1/current-api-session/certificates`
-- detailed: `GET /edge/client/v1/current-api-session/certificates/<id>`
+- listed: `GET /edge/client/v1/current-api-session/certificates`.
+- detailed: `GET /edge/client/v1/current-api-session/certificates/<id>`.
 
 ## Delete
 
-API Session Certificates may be removed via `DELETE /edge/client/v1/current-api-session/certificates/<id>`
+API Session Certificates may be removed via `DELETE /edge/client/v1/current-api-session/certificates/<id>`.
