@@ -58,9 +58,7 @@ The following do not require enrollment, but must have a properly configured
 
 ### Creating with no authenticators/enrollments
 
-:::note
 This Identity will not be able to authenticate.
-:::
 
 #### OpenZiti CLI
 
@@ -85,10 +83,8 @@ ziti edge delete enrollment where "identity=<id>"
 
 ### Creating with OpenZiti PKI client cert enrollment
 
-:::note
 This identity will be using the default [Authentication Policy](50-authentication-policies.md) which allows
 certificate authentication.
-:::
 
 #### OpenZiti CLI
 
@@ -110,10 +106,8 @@ certificate authentication.
 
 ### 3rd-party CA client-certificate enrollment
 
-:::note
 This identity will be using the default [Authentication Policy](50-authentication-policies.md) which allows
 certificate authentication.
-:::
 
 #### OpenZiti CLI
 
@@ -135,10 +129,8 @@ It is currently not possible to create identities with a 3rd-party certificate e
 
 ### Creating with username/password enrollment
 
-:::note
 This identity will be using the default [Authentication Policy](50-authentication-policies.md) which allows UPDB
 authentication.
-:::
 
 #### OpenZiti CLI
 
@@ -160,11 +152,9 @@ authentication.
 
 ### Creating with JWT authenticator
 
-:::note
 A valid [External JWT Signer](70-external-jwt-signers.mdx) must be created and an
 [Authentication Policy](50-authentication-policies.md) must be defined that allows the identity to authenticate with
 that signer.
-:::
 
 #### OpenZiti CLI
 
