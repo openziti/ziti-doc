@@ -1,0 +1,57 @@
+name: mattermost
+# Posts GitHub events to two Mattermost channels: doc-alerts and dev. .github/scripts/mattermost-route.sh decides which
+# channels get each event, and the action posts once to each.
+on:
+  issues:
+    types: [opened, closed, reopened]
+  issue_comment:
+  pull_request_review:
+    types: [submitted]
+  pull_request_review_comment:
+  pull_request:
+    types: [opened, reopened, ready_for_review, closed]
+  push:
+    paths-ignore:
+      - 'docusaurus/**'
+  fork:
+  release:
+    types: [released]
+  watch:
+    types: [started]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  mattermost:
+    if: github.repository_owner == 'openziti'
+    runs-on: ubuntu-latest
+    name: POST to Mattermost
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+      - name: Pick channels
+        id: route
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/mattermost-route.sh "$GITHUB_EVENT_NAME" "$GITHUB_EVENT_PATH" >> "$GITHUB_OUTPUT"
+      - name: Strip Vercel HTML from event JSON
+        id: preprocess
+        run: |
+          CLEANED_JSON=$(jq -c 'if .comment.body then .comment.body |= (gsub("\\s*<a\\b[^>]*vercel\\.com[^>]*>.*?</a>"; ""; "ig") | gsub("\\[vc\\]: #[^\\n]*\\n?"; "")) else . end' "$GITHUB_EVENT_PATH")
+          echo "event_json<<DELIM" >> "$GITHUB_OUTPUT"
+          echo "$CLEANED_JSON" >> "$GITHUB_OUTPUT"
+          echo "DELIM" >> "$GITHUB_OUTPUT"
+      # a channel the event does not go to leaves a blank line, which the action skips
+      - uses: openziti/ziti-mattermost-action-py@main
+        if: steps.route.outputs.doc == 'true' || steps.route.outputs.dev == 'true'
+        with:
+          zitiId: ${{ secrets.ZITI_MATTERMOST_IDENTITY }}
+          webhookUrl: |
+            ${{ steps.route.outputs.doc == 'true' && secrets.ZHOOK_URL_DOC_NOTIFICATIONS || '' }}
+            ${{ steps.route.outputs.dev == 'true' && secrets.ZHOOK_URL_DEV_NOTIFICATIONS || '' }}
+          eventJson: ${{ steps.preprocess.outputs.event_json }}
+          senderUsername: "GitHubZ"
