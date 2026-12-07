@@ -49,7 +49,7 @@ The following [primary authentication](00-auth.md#primary-authentication) mechan
 
 - OpenZiti PKI X.509 client certificate
 - 3rd-party X.509 client certificate
-- Username/password (UPDB)
+- Username Password (UPDB)
 
 The following do not require enrollment, but must have a properly configured
 [External JWT Signer](70-external-jwt-signers.mdx):
