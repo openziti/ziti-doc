@@ -15,7 +15,7 @@ Passwords may be reset via the
 [Edge Management API](@openzitidocs/reference/developer/api/edge-management-api-reference) by an administrative
 client.
 
-### OpenZiti CLI (administrative reset)
+### OpenZiti CLI
 
 `ziti edge update authenticator updb --identity <identityIdOrName> -p <newPassword>`
 
@@ -36,7 +36,7 @@ Passwords may be reset via the
 [Edge Client API](../../../../reference/developer/api/index.mdx#edge-client-api) by the currently authenticated
 client.
 
-### OpenZiti CLI (client change)
+### OpenZiti CLI
 
 `ziti edge update authenticator updb -c <currentPassword> -n <newPassword>`
 

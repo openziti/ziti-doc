@@ -34,8 +34,8 @@ MFA TOTP.
 
 When TOTP is required during authentication, how the code is submitted depends on the authentication system in use:
 
-- **OIDC Authentication**: see [TOTP (time-based one-time password)](10-oidc.md#totp-time-based-one-time-password).
-- **Legacy Authentication**: see [TOTP](./20-legacy-auth.md#totp).
+- **OIDC Authentication**: see [OIDC Authentication - TOTP](10-oidc.md#totp-time-based-one-time-password).
+- **Legacy Authentication**: see [Legacy Authentication - TOTP](./20-legacy-auth.md#totp).
 
 ## Enrollment
 
@@ -48,11 +48,11 @@ Enrollment can be performed at different points depending on the authentication 
 - **During an OIDC authentication flow**: if the [Authentication Policy](50-authentication-policies.md) requires
   TOTP but the [Identity](80-identities.md) is not yet enrolled, enrollment can be completed mid-flow before the
   authorization code is issued. See
-  [TOTP enrollment during an OIDC flow](10-oidc.md#totp-enrollment-during-an-oidc-flow) for the OIDC-specific
+  [OIDC Authentication - TOTP Enrollment](10-oidc.md#totp-enrollment-during-an-oidc-flow) for the OIDC-specific
   endpoints and flow.
 - **Before or during legacy authentication**: enrollment can be started and completed while partially authenticated
   during a legacy auth session (see
-  [Partial authentication](./20-legacy-auth.md#partial-authentication)). It can also be performed any time after
+  [Legacy Authentication - Partial Authentication](./20-legacy-auth.md#partial-authentication)). It can also be performed any time after
   becoming fully authenticated.
 - **Any time when fully authenticated**: available to both OIDC and legacy authenticated clients via the
   [Edge Client API](@openzitidocs/reference/developer/api/edge-client-api-reference) endpoints below.

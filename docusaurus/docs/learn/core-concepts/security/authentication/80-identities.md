@@ -62,7 +62,7 @@ The following do not require enrollment, but must have a properly configured
 This Identity will not be able to authenticate.
 :::
 
-#### OpenZiti CLI (no enrollment)
+#### OpenZiti CLI
 
 It is currently not possible to create an identity without an enrollment option through the CLI. It can be completed
 by creating an Identity then deleting the default certificate enrollment.
@@ -72,7 +72,7 @@ ziti edge create identity [device|service|user] <name>
 ziti edge delete enrollment where "identity=<id>"
 ```
 
-#### Edge Management API (no enrollment)
+#### Edge Management API
 
 `POST /edge/management/v1/identities`
 
@@ -90,11 +90,11 @@ This identity will be using the default [Authentication Policy](50-authenticatio
 certificate authentication.
 :::
 
-#### OpenZiti CLI (OpenZiti PKI cert)
+#### OpenZiti CLI
 
 `ziti edge create identity [device|service|user] <name>`
 
-#### Edge Management API (OpenZiti PKI cert)
+#### Edge Management API
 
 `POST /edge/management/v1/identities`
 
@@ -115,11 +115,11 @@ This identity will be using the default [Authentication Policy](50-authenticatio
 certificate authentication.
 :::
 
-#### OpenZiti CLI (3rd-party CA cert)
+#### OpenZiti CLI
 
 It is currently not possible to create identities with a 3rd-party certificate enrollment through the CLI.
 
-#### Edge Management API (3rd-party CA cert)
+#### Edge Management API
 
 `POST /edge/management/v1/identities`
 
@@ -140,11 +140,11 @@ This identity will be using the default [Authentication Policy](50-authenticatio
 authentication.
 :::
 
-#### OpenZiti CLI (username/password)
+#### OpenZiti CLI
 
 `ziti edge create identity [device|service|user] <name> --updb <username>`
 
-#### Edge Management API (username/password)
+#### Edge Management API
 
 `POST /edge/management/v1/identities`
 
@@ -166,11 +166,11 @@ A valid [External JWT Signer](70-external-jwt-signers.mdx) must be created and a
 that signer.
 :::
 
-#### OpenZiti CLI (JWT)
+#### OpenZiti CLI
 
 `ziti edge create identity [device|service|user] <name> --external-id "externalJWTId"`
 
-#### Edge Management API (JWT)
+#### Edge Management API
 
 `POST /edge/management/v1/identities`
 
