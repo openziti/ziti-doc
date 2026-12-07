@@ -4,7 +4,7 @@ sidebar_position: 95
 
 # Password management
 
-For identities using username/password (UPDB) authenticators, the following actions are supported:
+For identities using username password (UPDB) authenticators, the following actions are supported:
 
 - administrative password resets.
 - client-initiated password rotation.
