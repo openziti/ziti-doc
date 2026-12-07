@@ -4,11 +4,11 @@ sidebar_position: 90
 
 # MFA TOTP
 
-OpenZiti authentication allows for n-factors of authentication - meaning that it is possible to support 1FA, 2FA, ...nFA
-authentication. One common setup for multi-factor authentication (MFA) is time-based one-time passwords (TOTP).
-TOTP is commonly seen in "authenticator" applications (e.g. Google Authenticator, Authy, Microsoft Authenticator, etc).
-All "authenticator" applications support the same core [TOTP RFC 6238](https://www.rfc-editor.org/rfc/rfc6238)
-specification.
+OpenZiti authentication allows for n-factors of authentication: meaning that it is possible to support 1FA, 2FA,
+... nFA authentication. One common setup for multi-factor authentication (MFA) is time-based one-time passwords
+(TOTP). TOTP is commonly seen in *authenticator* applications (e.g. Google Authenticator, Authy, Microsoft
+Authenticator, etc.). All *authenticator* applications support the same core
+[TOTP RFC 6238](https://www.rfc-editor.org/rfc/rfc6238) specification.
 
 ## Enforcement
 
@@ -19,24 +19,23 @@ through [Authentication Policies](50-authentication-policies.md) and
 ### Authentication policies
 
 When enforced at authentication via an [Authentication Policy](50-authentication-policies.md), clients are unable to
-transition from [partially authenticated to fully
-authenticated](../sessions.md#full-vs-partial-authentication)
-without enrolling in MFA TOTP - leaving them unable to list services or connect to them.
+transition from [partially authenticated to fully authenticated](../sessions.md#full-vs-partial-authentication)
+without enrolling in MFA TOTP, leaving them unable to list services or connect to them.
 
 ### MFA posture check
 
-When enforced through the
-[MFA Posture Check](../authorization/posture-checks/00-overview.md), clients still must
-become fully authenticated according to their [Authentication Policy](50-authentication-policies.md), however, access
-to services is determined by their policy and posture check access. If a service is granted only through a service
-policy that has an MFA posture check, they will not be able to connect to that service without enrolling in MFA TOTP.
+When enforced through the [MFA Posture Check](../authorization/posture-checks/00-overview.md), clients still must
+become fully authenticated according to their [Authentication Policy](50-authentication-policies.md); however,
+access to services is determined by their policy and posture check access. If a service is granted only through a
+service policy that has an MFA posture check, they will not be able to connect to that service without enrolling in
+MFA TOTP.
 
 ## Submitting TOTP during authentication
 
 When TOTP is required during authentication, how the code is submitted depends on the authentication system in use:
 
-- **OIDC Authentication** - see [OIDC Authentication - TOTP](10-oidc.md#totp-time-based-one-time-password)
-- **Legacy Authentication** - see [Legacy Authentication - TOTP](./20-legacy-auth.md#totp)
+- **OIDC Authentication**: see [TOTP (time-based one-time password)](10-oidc.md#totp-time-based-one-time-password).
+- **Legacy Authentication**: see [TOTP](./20-legacy-auth.md#totp).
 
 ## Enrollment
 
@@ -46,16 +45,16 @@ consumed when used.
 
 Enrollment can be performed at different points depending on the authentication system in use:
 
-- **During an OIDC authentication flow** - if the [Authentication Policy](50-authentication-policies.md) requires TOTP
-  but the [Identity](80-identities.md) is not yet enrolled, enrollment can be completed mid-flow before the
+- **During an OIDC authentication flow**: if the [Authentication Policy](50-authentication-policies.md) requires
+  TOTP but the [Identity](80-identities.md) is not yet enrolled, enrollment can be completed mid-flow before the
   authorization code is issued. See
-  [OIDC Authentication - TOTP Enrollment](10-oidc.md#totp-enrollment-during-an-oidc-flow) for the OIDC-specific
+  [TOTP enrollment during an OIDC flow](10-oidc.md#totp-enrollment-during-an-oidc-flow) for the OIDC-specific
   endpoints and flow.
-- **Before or during legacy authentication** - enrollment can be started and completed while partially authenticated
+- **Before or during legacy authentication**: enrollment can be started and completed while partially authenticated
   during a legacy auth session (see
-  [Legacy Authentication - Partial Authentication](./20-legacy-auth.md#partial-authentication)).
-  It can also be performed any time after becoming fully authenticated.
-- **Any time when fully authenticated** - available to both OIDC and legacy authenticated clients via the
+  [Partial authentication](./20-legacy-auth.md#partial-authentication)). It can also be performed any time after
+  becoming fully authenticated.
+- **Any time when fully authenticated**: available to both OIDC and legacy authenticated clients via the
   [Edge Client API](@openzitidocs/reference/developer/api/edge-client-api-reference) endpoints below.
 
 ### Enrollment status
@@ -70,6 +69,7 @@ during a legacy partial-auth session:
 ```
 
 If enrolled:
+
 ```json
 {
   "isVerified": true
@@ -77,6 +77,7 @@ If enrolled:
 ```
 
 If enrollment is in progress (started but not yet verified):
+
 ```json
 {
   "isVerified": false,
@@ -90,12 +91,12 @@ If enrollment has not been started:
 
 Fields:
 
-- `isVerified` - true/false status for enrollment. If `true` only this value is returned. If `false` the current
-  enrollment information is provided
-- `recoveryCodes` - an array of 20 single-use recovery codes that may be used in place of a TOTP code during
-  Authentication. Each code is consumed when used and is then invalid. Only shown while enrollment has not been
+- `isVerified`: true/false status for enrollment. If `true` only this value is returned. If `false` the current
+  enrollment information is provided.
+- `recoveryCodes`: an array of 20 single-use recovery codes that may be used in place of a TOTP code during
+  authentication. Each code is consumed when used and is then invalid. Only shown while enrollment has not been
   completed.
-- `provisioningUrl` - an `otpauth` url used by authenticator applications, normally shown as a QR code
+- `provisioningUrl`: an `otpauth` url used by authenticator applications, normally shown as a QR code.
 
 ### Start enrollment
 
