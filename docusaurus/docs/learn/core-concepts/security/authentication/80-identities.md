@@ -4,26 +4,24 @@ sidebar_position: 80
 
 # Identities
 
-OpenZiti defines a top level entity called an Identity. An Identity is a security principal that can bind (host) or
+OpenZiti defines a top-level entity called an Identity. An Identity is a security principal that can bind (host) or
 dial (connect) to services over a network. An Identity may be a human who uses one or more devices, a device
 itself, a single account on a multi-user device, an application, or a set of applications. What determines what an
 Identity is only limited by the intent of its use, its security configuration, and where/how it stores its credentials.
 
 If an Identity represents a human that is using an SSO provider that ties into OpenZiti's
-[External JWT Signers](70-external-jwt-signers.mdx) the human operator can move from device to device using
-whichever OpenZiti enabled applications that allow them to authenticate. If the Identity can only authenticate via
-a x509 Client
-Certificate where the private key is stored in a hardware back keystore on a device, such that the key can not be moved,
-the identity is tied to that hardware. Further if the Identity's credentials are stored in an OS-backed user specific
-storage mechanism (e.g. Windows Credential Manager) it is that accounts Identity.
-
+[External JWT Signers](70-external-jwt-signers.mdx), the human operator can move from device to device using
+whichever OpenZiti-enabled applications allow them to authenticate. If the Identity can only authenticate via an
+X.509 client certificate where the private key is stored in a hardware-backed keystore on a device, such that the
+key cannot be moved, the identity is tied to that hardware. Further, if the Identity's credentials are stored in an
+OS-backed user-specific storage mechanism (e.g. Windows Credential Manager), it is that account's Identity.
 
 ## Identity ER diagram
 
-Below is a diagram that show the high-level relationships between an Identity and various important entities and within
-a network. This diagram does not show all entities, simply the ones tied closest to an Identity. For example,
-the Role Attributes on an Identity are used by selectors defined on policies to act on the identity. However, the 
-policies and selectors are not modeled here.
+Below is a diagram that shows the high-level relationships between an Identity and various important entities
+within a network. This diagram does not show all entities, simply the ones tied closest to an Identity. For
+example, the Role Attributes on an Identity are used by selectors defined on policies to act on the identity.
+However, the policies and selectors are not modeled here.
 
 ```mermaid
 erDiagram
@@ -41,30 +39,30 @@ erDiagram
 ## Creating
 
 Creating an Identity alone may not be enough to make it usable. An Identity will also need a valid primary
-authentication mechanism. Depending on that mechanism it may also need to complete
+authentication mechanism. Depending on that mechanism, it may also need to complete
 [enrollment](../enrollment.mdx#clients).
 
-Please note that all authentication mechanisms also require a properly configured
-[Authentication Policy](50-authentication-policies.md)
+All authentication mechanisms also require a properly configured
+[Authentication Policy](50-authentication-policies.md).
 
 The following [primary authentication](00-auth.md#primary-authentication) mechanisms require post-creation enrollment:
 
-- OpenZiti PKI x509 Client Certificate
-- 3rd-party x509 Client Certificate
+- OpenZiti PKI X.509 client certificate
+- 3rd-party X.509 client certificate
 - Username Password (UPDB)
 
 The following do not require enrollment, but must have a properly configured
-[External JWT Signer](70-external-jwt-signers.mdx)
+[External JWT Signer](70-external-jwt-signers.mdx):
 
 - JWT
 
 ### Creating with no authenticators/enrollments
 
-Note: This Identity will not be able to authenticate
+This Identity will not be able to authenticate.
 
 #### OpenZiti CLI
 
-It is currently not possible to create and identity without an enrollment option through the CLI. It can be completed
+It is currently not possible to create an identity without an enrollment option through the CLI. It can be completed
 by creating an Identity then deleting the default certificate enrollment.
 
 ```bash
@@ -85,8 +83,8 @@ ziti edge delete enrollment where "identity=<id>"
 
 ### Creating with OpenZiti PKI client cert enrollment
 
-Note: This identity will be using the default [Authentication Policy](50-authentication-policies.md) which allows
-certificate authentication
+This identity will be using the default [Authentication Policy](50-authentication-policies.md) which allows
+certificate authentication.
 
 #### OpenZiti CLI
 
@@ -95,6 +93,7 @@ certificate authentication
 #### Edge Management API
 
 `POST /edge/management/v1/identities`
+
 ```json
 {
   "name": "Roger Wilco",
@@ -106,8 +105,9 @@ certificate authentication
 ```
 
 ### 3rd-party CA client-certificate enrollment
-Note: This identity will be using the default [Authentication Policy](50-authentication-policies.md) which allows
-certificate authentication
+
+This identity will be using the default [Authentication Policy](50-authentication-policies.md) which allows
+certificate authentication.
 
 #### OpenZiti CLI
 
@@ -116,6 +116,7 @@ It is currently not possible to create identities with a 3rd-party certificate e
 #### Edge Management API
 
 `POST /edge/management/v1/identities`
+
 ```json
 {
   "name": "Roger Wilco",
@@ -127,8 +128,9 @@ It is currently not possible to create identities with a 3rd-party certificate e
 ```
 
 ### Creating with username/password enrollment
-Note: This identity will be using the default [Authentication Policy](50-authentication-policies.md) which allows
-UPDB authentication
+
+This identity will be using the default [Authentication Policy](50-authentication-policies.md) which allows UPDB
+authentication.
 
 #### OpenZiti CLI
 
@@ -137,6 +139,7 @@ UPDB authentication
 #### Edge Management API
 
 `POST /edge/management/v1/identities`
+
 ```json
 {
   "name": "Roger Wilco",
@@ -149,7 +152,7 @@ UPDB authentication
 
 ### Creating with JWT authenticator
 
-Note: A valid [External JWT Signer](70-external-jwt-signers.mdx) must be created and an
+A valid [External JWT Signer](70-external-jwt-signers.mdx) must be created and an
 [Authentication Policy](50-authentication-policies.md) must be defined that allows the identity to authenticate with
 that signer.
 
@@ -160,6 +163,7 @@ that signer.
 #### Edge Management API
 
 `POST /edge/management/v1/identities`
+
 ```json
 {
   "name": "Roger Wilco",
@@ -181,11 +185,11 @@ Deleting an Identity removes all directly associated data. This includes:
 - [Enrollments](../enrollment.mdx)
 - [MFA TOTP Configuration](90-totp.md)
 
-It does not remove entities are that re-usable between Identities:
+It does not remove entities that are re-usable between Identities:
 
 - [Authentication Policies](50-authentication-policies.md)
 - [Service Policies](../authorization/policies/overview.mdx)
 - [Edge Router Policies](../authorization/policies/overview.mdx)
 
 Deleting an Identity immediately removes it and all current and future access it would have to a network and its
-Services.
+services.
