@@ -73,7 +73,7 @@ without Posture Checks always passes.
 ## Associating
 
 Posture Checks are associated to [Service Policies](../policies/overview.mdx) through
-[Roles and Role Attributes](../policies/overview.mdx#roles-and-role-attributes). Attributes on each Posture Check
+[Roles and role attributes](../policies/overview.mdx#roles-and-role-attributes). Attributes on each Posture Check
 will be selected for on Service Policies via the `postureCheckRoles` property as an array of selected roles.
 Service Policies are associated to Identities in the same fashion via `identityRoles` and the attributes on
 Identities.
@@ -83,11 +83,11 @@ Identities.
 The following Posture Check types are supported. Definitions are created on the controller and synchronized to
 edge routers automatically.
 
-- [OS / OS Version](#os-os-version) - requires a specific operating system and optionally a specific version or versions
-- [MAC address](#mac-address) - requires the client has a specific MAC address associated with its hardware
-- [MFA](#mfa) - requires the client currently has MFA TOTP enabled
-- [Multi-process](#multi-process) - requires a client be running one or more applications
-- [Windows domain](#windows-domain) - requires the client be a member of a specific domain
+- [OS / OS Version](#os-os-version): requires a specific operating system and optionally a specific version or versions
+- [MAC address](#mac-address): requires the client has a specific MAC address associated with its hardware
+- [MFA](#mfa): requires the client currently has MFA TOTP enabled
+- [Multi-process](#multi-process): requires a client be running one or more applications
+- [Windows domain](#windows-domain): requires the client be a member of a specific domain
 
 ### Operating system {#os-os-version}
 
@@ -112,7 +112,7 @@ the build number is used instead.
 - `>=1.2.7` matches 1.2.7, 1.2.8, 2.5.3, and 1.3.9, but not 1.2.6 or 1.1.0
 - `1.2.7 || >=1.2.9 <2.0.0` matches 1.2.7, 1.2.9, and 1.4.6, but not 1.2.8 or 2.0.0
 
-#### Creating
+#### Creating an OS posture check
 
 ##### OpenZiti CLI
 
@@ -147,7 +147,7 @@ ziti edge create posture-check os windows-and-android -o "WINDOWS:>10.0.0,ANDROI
 The `MAC` Posture Check type verifies a client's network interface MAC addresses. A client presenting MAC
 addresses not included in the check will fail.
 
-#### Creating
+#### Creating a MAC address posture check
 
 ##### OpenZiti CLI
 
@@ -177,13 +177,13 @@ see [Authentication Policies](../../authentication/50-authentication-policies.md
 MFA Posture Checks support forcing a client to re-submit a valid TOTP on timeout, after locking/unlocking a
 device, or waking a device from sleep.
 
-- `timeoutSeconds` - how long a TOTP submission is valid. Values `0` and `-1` represent no timeout.
-- `promptOnUnlock` - when `true`, requires re-submission after a lock/unlock event. The client is given a
+- `timeoutSeconds`: how long a TOTP submission is valid. Values `0` and `-1` represent no timeout.
+- `promptOnUnlock`: when `true`, requires re-submission after a lock/unlock event. The client is given a
   five-minute grace period before the check begins to fail.
-- `promptOnWake` - when `true`, requires re-submission after a wake event. The client is given a five-minute
+- `promptOnWake`: when `true`, requires re-submission after a wake event. The client is given a five-minute
   grace period before the check begins to fail.
 
-#### Creating
+#### Creating an MFA posture check
 
 ##### OpenZiti CLI
 
@@ -211,12 +211,12 @@ ziti edge create posture-check mfa my-mfa-check -s 3600 -w -u -a check-attribute
 The `PROCESS_MULTI` Posture Check type verifies that one or more programs are running on the client. It can
 optionally check a SHA-256 hash and digital signers on Windows.
 
-- `semantic` - `AllOf` requires all listed processes to be running. `OneOf` requires at least one.
-- `path` - the binary path to check.
-- `hashes` - valid SHA-256 hashes of the binary.
-- `signerFingerprints` - SHA-1 thumbprints of valid signing certificates (Windows only).
+- `semantic`: `AllOf` requires all listed processes to be running. `OneOf` requires at least one.
+- `path`: the binary path to check.
+- `hashes`: valid SHA-256 hashes of the binary.
+- `signerFingerprints`: SHA-1 thumbprints of valid signing certificates (Windows only).
 
-#### Creating
+#### Creating a multi-process posture check
 
 ##### OpenZiti CLI
 
@@ -255,7 +255,7 @@ ziti edge create posture-check process-multi my-proc-multi AnyOf "Windows,Linux"
 
 The `DOMAIN` Posture Check type verifies that a Windows client has joined a specific Windows domain.
 
-#### Creating
+#### Creating a Windows domain posture check
 
 ##### OpenZiti CLI
 
