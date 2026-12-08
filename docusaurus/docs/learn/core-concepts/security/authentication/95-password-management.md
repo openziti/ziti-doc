@@ -12,14 +12,14 @@ For identities using username password (UPDB) authenticators, the following acti
 ## Administrative password reset
 
 Passwords may be reset via the
-[Edge Management API](@openzitidocs/reference/developer/api/edge-management-api-reference) by an administrative
+[Management API](@openzitidocs/reference/developer/api/edge-management-api-reference) by an administrative
 client.
 
 ### OpenZiti CLI
 
 `ziti edge update authenticator updb --identity <identityIdOrName> -p <newPassword>`
 
-### Edge Management API
+### Management API
 
 `PUT /edge/management/v1/authenticators/<id>`
 
@@ -32,8 +32,8 @@ client.
 ## Client password change
 
 Passwords may be reset via the
-[Edge Management API](../../../../reference/developer/api/index.mdx#edge-management-api) or
-[Edge Client API](../../../../reference/developer/api/index.mdx#edge-client-api) by the currently authenticated
+[Management API](../../../../reference/developer/api/index.mdx#edge-management-api) or
+[Client API](../../../../reference/developer/api/index.mdx#edge-client-api) by the currently authenticated
 client.
 
 ### OpenZiti CLI
