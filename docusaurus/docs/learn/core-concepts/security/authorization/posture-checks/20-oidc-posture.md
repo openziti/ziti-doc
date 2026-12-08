@@ -112,7 +112,7 @@ the build number is used instead.
 - `>=1.2.7` matches 1.2.7, 1.2.8, 2.5.3, and 1.3.9, but not 1.2.6 or 1.1.0
 - `1.2.7 || >=1.2.9 <2.0.0` matches 1.2.7, 1.2.9, and 1.4.6, but not 1.2.8 or 2.0.0
 
-#### Creating an OS posture check
+#### Creating
 
 ##### OpenZiti CLI
 
@@ -147,7 +147,7 @@ ziti edge create posture-check os windows-and-android -o "WINDOWS:>10.0.0,ANDROI
 The `MAC` Posture Check type verifies a client's network interface MAC addresses. A client presenting MAC
 addresses not included in the check will fail.
 
-#### Creating a MAC address posture check
+#### Creating
 
 ##### OpenZiti CLI
 
@@ -183,7 +183,7 @@ device, or waking a device from sleep.
 - `promptOnWake`: when `true`, requires re-submission after a wake event. The client is given a five-minute
   grace period before the check begins to fail.
 
-#### Creating an MFA posture check
+#### Creating
 
 ##### OpenZiti CLI
 
@@ -216,7 +216,7 @@ optionally check a SHA-256 hash and digital signers on Windows.
 - `hashes`: valid SHA-256 hashes of the binary.
 - `signerFingerprints`: SHA-1 thumbprints of valid signing certificates (Windows only).
 
-#### Creating a multi-process posture check
+#### Creating
 
 ##### OpenZiti CLI
 
@@ -255,7 +255,7 @@ ziti edge create posture-check process-multi my-proc-multi AnyOf "Windows,Linux"
 
 The `DOMAIN` Posture Check type verifies that a Windows client has joined a specific Windows domain.
 
-#### Creating a Windows domain posture check
+#### Creating
 
 ##### OpenZiti CLI
 
