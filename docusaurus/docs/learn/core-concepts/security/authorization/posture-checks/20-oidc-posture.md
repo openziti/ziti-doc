@@ -120,7 +120,7 @@ the build number is used instead.
 ziti edge create posture-check os windows-and-android -o "WINDOWS:>10.0.0,ANDROID:>6.0.0" -a check-attribute1
 ```
 
-##### Edge Management API {#api-os}
+##### Management API {#api-os}
 
 `POST /edge/management/v1/posture-checks`
 
@@ -155,7 +155,7 @@ addresses not included in the check will fail.
 ziti edge create posture-check mac mac-list -m "14-B2-2C-E5-F0-61" -m "D5-22-E8-B7-FF-48" -a check-attribute1
 ```
 
-##### Edge Management API {#api-mac}
+##### Management API {#api-mac}
 
 `POST /edge/management/v1/posture-checks`
 
@@ -191,7 +191,7 @@ device, or waking a device from sleep.
 ziti edge create posture-check mfa my-mfa-check -s 3600 -w -u -a check-attribute1
 ```
 
-##### Edge Management API {#api-mfa}
+##### Management API {#api-mfa}
 
 `POST /edge/management/v1/posture-checks`
 
@@ -224,7 +224,7 @@ optionally check a SHA-256 hash and digital signers on Windows.
 ziti edge create posture-check process-multi my-proc-multi AnyOf "Windows,Linux" "C:\\program1.exe,/usr/local/program1" -a check-attribute1
 ```
 
-##### Edge Management API {#api-multi-process}
+##### Management API {#api-multi-process}
 
 `POST /edge/management/v1/posture-checks`
 
@@ -263,7 +263,7 @@ The `DOMAIN` Posture Check type verifies that a Windows client has joined a spec
 ziti edge create posture-check domain domain-list -d domain1 -d "domain2" -a check-attribute1
 ```
 
-##### Edge Management API {#api-windows-domain}
+##### Management API {#api-windows-domain}
 
 `POST /edge/management/v1/posture-checks`
 
