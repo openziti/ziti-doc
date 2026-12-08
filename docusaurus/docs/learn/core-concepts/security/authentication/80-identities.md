@@ -60,7 +60,7 @@ The following do not require enrollment, but must have a properly configured
 
 This Identity will not be able to authenticate.
 
-#### OpenZiti CLI
+#### OpenZiti CLI {#cli-no-enrollment}
 
 It is currently not possible to create an identity without an enrollment option through the CLI. It can be completed
 by creating an Identity then deleting the default certificate enrollment.
@@ -70,7 +70,7 @@ ziti edge create identity [device|service|user] <name>
 ziti edge delete enrollment where "identity=<id>"
 ```
 
-#### Edge Management API
+#### Management API {#api-no-enrollment}
 
 `POST /edge/management/v1/identities`
 
@@ -86,11 +86,11 @@ ziti edge delete enrollment where "identity=<id>"
 This identity will be using the default [Authentication Policy](50-authentication-policies.md) which allows
 certificate authentication.
 
-#### OpenZiti CLI
+#### OpenZiti CLI {#cli-pki}
 
 `ziti edge create identity [device|service|user] <name>`
 
-#### Edge Management API
+#### Management API {#api-pki}
 
 `POST /edge/management/v1/identities`
 
@@ -109,11 +109,11 @@ certificate authentication.
 This identity will be using the default [Authentication Policy](50-authentication-policies.md) which allows
 certificate authentication.
 
-#### OpenZiti CLI
+#### OpenZiti CLI {#cli-3rd-party-ca}
 
 It is currently not possible to create identities with a 3rd-party certificate enrollment through the CLI.
 
-#### Edge Management API
+#### Management API {#api-3rd-party-ca}
 
 `POST /edge/management/v1/identities`
 
@@ -132,11 +132,11 @@ It is currently not possible to create identities with a 3rd-party certificate e
 This identity will be using the default [Authentication Policy](50-authentication-policies.md) which allows UPDB
 authentication.
 
-#### OpenZiti CLI
+#### OpenZiti CLI {#cli-updb}
 
 `ziti edge create identity [device|service|user] <name> --updb <username>`
 
-#### Edge Management API
+#### Management API {#api-updb}
 
 `POST /edge/management/v1/identities`
 
@@ -156,11 +156,11 @@ A valid [External JWT Signer](70-external-jwt-signers.mdx) must be created and a
 [Authentication Policy](50-authentication-policies.md) must be defined that allows the identity to authenticate with
 that signer.
 
-#### OpenZiti CLI
+#### OpenZiti CLI {#cli-jwt}
 
 `ziti edge create identity [device|service|user] <name> --external-id "externalJWTId"`
 
-#### Edge Management API
+#### Management API {#api-jwt}
 
 `POST /edge/management/v1/identities`
 

@@ -48,13 +48,13 @@ Identities.
 
 The following Posture Check types are currently defined:
 
-- [OS / OS Version](#os-os-version): requires a specific operating system and optionally a specific version or versions
+- [OS / OS Version](#os-version): requires a specific operating system and optionally a specific version or versions
 - [MAC address](#mac-address): requires the client has a specific MAC address associated with its hardware
 - [MFA](#mfa): requires the client currently has MFA TOTP enabled
 - [Multi-process](#multi-process): requires a client be running one or more applications
 - [Windows domain](#windows-domain): requires the client be a member of a specific domain
 
-### Operating system {#os-os-version}
+### Operating system {#os-version}
 
 The `OS` Posture Check type is used to verify a client's operating system and optionally its version.
 
@@ -77,15 +77,15 @@ the build number is used instead.
 - `>=1.2.7` matches 1.2.7, 1.2.8, 2.5.3, and 1.3.9, but not 1.2.6 or 1.1.0
 - `1.2.7 || >=1.2.9 <2.0.0` matches 1.2.7, 1.2.9, and 1.4.6, but not 1.2.8 or 2.0.0
 
-#### Creating
+#### Creating {#creating-os}
 
-##### OpenZiti CLI
+##### OpenZiti CLI {#cli-os}
 
 ```bash
 ziti edge create posture-check os windows-and-android -o "WINDOWS:>10.0.0,ANDROID:>6.0.0" -a check-attribute1
 ```
 
-##### Edge Management API
+##### Edge Management API {#api-os}
 
 `POST /edge/management/v1/posture-checks`
 
@@ -112,15 +112,15 @@ ziti edge create posture-check os windows-and-android -o "WINDOWS:>10.0.0,ANDROI
 The `MAC` Posture Check type is used to verify a client's network interface MAC addresses. A client presenting
 MAC addresses not included in the check will fail.
 
-#### Creating
+#### Creating {#creating-mac}
 
-##### OpenZiti CLI
+##### OpenZiti CLI {#cli-mac}
 
 ```bash
 ziti edge create posture-check mac mac-list -m "14-B2-2C-E5-F0-61" -m "D5-22-E8-B7-FF-48" -a check-attribute1
 ```
 
-##### Edge Management API
+##### Edge Management API {#api-mac}
 
 `POST /edge/management/v1/posture-checks`
 
@@ -148,15 +148,15 @@ device, or waking a device from sleep.
 - `promptOnWake`: when `true`, requires re-submission after a wake event. The client is given a five-minute
   grace period before the check begins to fail.
 
-#### Creating
+#### Creating {#creating-mfa}
 
-##### OpenZiti CLI
+##### OpenZiti CLI {#cli-mfa}
 
 ```bash
 ziti edge create posture-check mfa my-mfa-check -s 3600 -w -u -a check-attribute1
 ```
 
-##### Edge Management API
+##### Edge Management API {#api-mfa}
 
 `POST /edge/management/v1/posture-checks`
 
@@ -181,15 +181,15 @@ optionally check a SHA-256 hash and digital signers on Windows.
 - `hashes`: valid SHA-256 hashes of the binary.
 - `signerFingerprints`: SHA-1 thumbprints of valid signing certificates (Windows only).
 
-#### Creating
+#### Creating {#creating-multi-process}
 
-##### OpenZiti CLI
+##### OpenZiti CLI {#cli-multi-process}
 
 ```bash
 ziti edge create posture-check process-multi my-proc-multi AnyOf "Windows,Linux" "C:\\program1.exe,/usr/local/program1" -a check-attribute1
 ```
 
-##### Edge Management API
+##### Edge Management API {#api-multi-process}
 
 `POST /edge/management/v1/posture-checks`
 
@@ -220,15 +220,15 @@ ziti edge create posture-check process-multi my-proc-multi AnyOf "Windows,Linux"
 
 The `DOMAIN` Posture Check type verifies that a Windows client has joined a specific Windows domain.
 
-#### Creating
+#### Creating {#creating-windows-domain}
 
-##### OpenZiti CLI
+##### OpenZiti CLI {#cli-windows-domain}
 
 ```bash
 ziti edge create posture-check domain domain-list -d domain1 -d "domain2" -a check-attribute1
 ```
 
-##### Edge Management API
+##### Edge Management API {#api-windows-domain}
 
 `POST /edge/management/v1/posture-checks`
 
@@ -250,11 +250,11 @@ The following Edge Management API endpoints are available for diagnosing posture
 It is possible to view an [Identity](../../authentication/80-identities.md)'s current Posture Data as reported to
 the controller.
 
-#### Request
+#### Request {#request-posture-data}
 
 `GET /edge/management/v1/identities/<id>/posture-data`
 
-#### Response
+#### Response {#response-posture-data}
 
 ```json
 {
@@ -297,11 +297,11 @@ the controller.
 
 It is possible to view the last fifty failed service requests due to Posture Check failure for an Identity.
 
-#### Request
+#### Request {#request-failed-service-requests}
 
 `GET /edge/management/v1/identities/<id>/failed-service-requests`
 
-#### Response
+#### Response {#response-failed-service-requests}
 
 ```json
 {
