@@ -29,10 +29,18 @@ jobs:
           echo "DELIM" >> "$GITHUB_OUTPUT"
       - uses: openziti/ziti-mattermost-action-py@v1
         if: |
-          !(
-            github.event_name == 'issue_comment'
-            && github.event.sender.login == 'vercel[bot]'
-            && (contains(github.event.comment.body, 'Building') || contains(github.event.comment.body, 'Ignored'))
+          github.event.sender.login != 'vercel[bot]'
+          && (
+            github.event.sender.login != 'netfoundry-preview[bot]'
+            || (
+              github.event.action != 'deleted'
+              && (contains(github.event.comment.body, 'Ready') || contains(github.event.comment.body, 'Failed'))
+            )
+          )
+          && !(
+            (github.event_name == 'issue_comment' || github.event_name == 'pull_request_review_comment')
+            && github.event.action != 'created'
+            && github.event.sender.login != 'netfoundry-preview[bot]'
           )
           && !(github.event_name == 'pull_request_review' && github.event.review.state != 'approved')
         with:
