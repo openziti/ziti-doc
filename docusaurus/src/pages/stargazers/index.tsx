@@ -71,6 +71,15 @@ const DATA_MIN = stripTime(ALL_DATES[0]);
 const DATA_MAX = stripTime(ALL_DATES[ALL_DATES.length - 1]);
 
 /* ------------------ Date Utilities ------------------ */
+/**
+ * yyyy-mm-dd, or '' for a value that is not a date. echarts can hand the slider's label formatter NaN while it
+ * lays out, and toISOString throws on an invalid date, which crashed the whole page.
+ */
+function isoDay(ms: number): string {
+    const d = new Date(ms);
+    return Number.isNaN(d.getTime()) ? '' : d.toISOString().slice(0, 10);
+}
+
 function stripTime(ms: number): number {
     const d = new Date(ms);
     return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
@@ -78,7 +87,7 @@ function stripTime(ms: number): number {
 
 const dateUtils = {
     /** yyyy-mm-dd, the value shape of <input type="date"> */
-    toInputValue: (ms: number): string => new Date(ms).toISOString().slice(0, 10),
+    toInputValue: isoDay,
 
     fromInputValue: (val: string): number => {
         if (!val) return NaN;
@@ -87,7 +96,7 @@ const dateUtils = {
         return Date.UTC(y, m - 1, d);
     },
 
-    formatDisplay: (ms: number): string => new Date(ms).toISOString().slice(0, 10),
+    formatDisplay: isoDay,
 
     /** Subtract whole months from an epoch ms, UTC. */
     minusMonths: (ms: number, months: number): number => {
