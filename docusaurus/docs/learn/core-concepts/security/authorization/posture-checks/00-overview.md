@@ -55,11 +55,11 @@ Where Posture Responses are submitted depends on the session type:
 
 The following Posture Check types are supported by both systems:
 
-- **OS / OS Version** - requires a specific operating system and optionally a specific version or versions
-- **MAC Address** - requires the client has a specific MAC address associated with its hardware
-- **MFA** - requires the client currently has MFA TOTP enabled
-- **Multi Process** - requires a client be running one or more applications
-- **Windows Domain** - requires the client be a member of a specific domain
+- **OS / OS Version**: requires a specific operating system and optionally a specific version or versions
+- **MAC Address**: requires the client has a specific MAC address associated with its hardware
+- **MFA**: requires the client currently has MFA TOTP enabled
+- **Multi Process**: requires a client be running one or more applications
+- **Windows Domain**: requires the client be a member of a specific domain
 
 Posture Check definitions are created and managed through the Edge Management API or CLI regardless of which
 enforcement system is in use. See the [Legacy](10-legacy-posture.md#types) or [OIDC](20-oidc-posture.md#types) pages
@@ -68,7 +68,7 @@ for type details and creation examples.
 ## Associating with service policies
 
 Posture Checks are associated to [Service Policies](../policies/overview.mdx) through
-[Roles and Role Attributes](../policies/overview.mdx#roles-and-role-attributes). Each Posture Check has a set of
+[Roles and role attributes](../policies/overview.mdx#roles-and-role-attributes). Each Posture Check has a set of
 role attributes. Service Policies select Posture Checks using `postureCheckRoles` with the same `#attribute` and
 `@name` syntax used for Identities and services.
 
