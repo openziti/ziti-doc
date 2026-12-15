@@ -1,3 +1,2 @@
-Service Edge Router Policies are entities within the controller which provide
-services access to edge routers. They are similar to edge router policies except
-they determine via which edge routers a service can be used or provided.
+Service Edge Router Policies are entities within the controller that provide services access to edge routers. They
+are similar to edge router policies except they determine via which edge routers a service can be used or provided.
