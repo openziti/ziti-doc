@@ -2,29 +2,33 @@ import ExtJwtDocEnrollDetails from './_ext_jwt_enroll_details.md'
 
 # Enrollment
 
-Enrollment is the process of some Edge client or edge router associating itself with an OpenZiti network. Client
+Enrollment is the process of some edge client or edge router associating itself with an OpenZiti network. Client
 enrollment results in the creation of an [Identity](./authentication/80-identities.md) or associating security
 credentials with a pre-provisioned [Identity](./authentication/80-identities.md).
-OpenZiti Router enrollment is exclusively associating security credentials with a pre-provisioned Edge Router.
+OpenZiti router enrollment exclusively associates security credentials with a pre-provisioned edge router.
 
-Edge clients "learn" the controller's address and port when they enroll, so it is necessary to re-enroll or replace
+Edge clients *learn* the controller's address and port when they enroll, so it is necessary to re-enroll or replace
 the [Identity](./authentication/80-identities.md) if the controller's advertised address or port changes.
 
 ## Routers
 
-Upon creation of an Edge Router, enrollment details in the form of a JWT that acts as a one-time token become 
+Upon creation of an edge router, enrollment details in the form of a JWT that acts as a one-time token become
 available in the `enrollmentJWT` field.
 
-**Create:**
+### Create {#create-edge-router}
+
 `POST /edge/management/v1/edge-routers`
+
 ```json
 {
   "name": "test3"
 }
 ```
 
-**Get:**
+### Get {#get-edge-router}
+
 `GET /edge/management/v1/edge-routers/PYvobLGzj`
+
 ```json
 {
     "data": {
@@ -52,25 +56,27 @@ Routers will automatically maintain their enrollment by refreshing their certifi
 
 Clients enroll in one of two major categories:
 
-- pre-provisioned - Identities are created before the client attempts to run and are provided with one-time tokens
+- **Pre-provisioned**: Identities are created before the client attempts to run and are provided with one-time tokens
   to enroll
-  - OTT, OTT CA
-- post-provisioned - an [Identity](./authentication/80-identities.md) is created during enrollment
-  - Auto CA
+    - OTT, OTT CA
+- **Post-provisioned**: an [Identity](./authentication/80-identities.md) is created during enrollment
+    - Auto CA
 
 ### OTT enrollment
 
-OTT Enrollment involves creating an [Identity](./authentication/80-identities.md) and then delivering the enrollment
+OTT enrollment involves creating an [Identity](./authentication/80-identities.md) and then delivering the enrollment
 JWT to client software that can then complete enrollment.
 
-#### Create
+#### Create {#create-ott}
 
-##### OpenZiti CLI
+##### OpenZiti CLI {#cli-ott}
 
 `ziti edge create identity [device|service|user] test-user10 -j ./my.token.jwt`
 
-#### Edge Management API
+##### Edge Management API {#api-ott}
+
 `POST /edge/management/v1/identities`
+
 ```json
 {
   "name": "test-user10",
@@ -87,13 +93,14 @@ JWT to client software that can then complete enrollment.
 
 ### Read
 
-#### OpenZiti CLI
+#### OpenZiti CLI {#cli-read}
 
 `ziti edge list identities 'id="-ItUkLGKUE"'`
 
-#### Edge Management API
+#### Edge Management API {#api-read}
 
 `GET /edge/management/v1/identities/-ItUkLGKUE`
+
 ```json
 {
     "data": {
@@ -121,15 +128,16 @@ Alternatively, enrollments for an [Identity](./authentication/80-identities.md) 
 
 ### OTT CA enrollment
 
-OTT CA Enrollment requires that the enrolling client also has an existing client certificate signed by a 
+OTT CA enrollment requires that the enrolling client also has an existing client certificate signed by a
 [3rd-party CA](./authentication/30-third-party-cas.md). When creating an identity the `id` of the target
 [3rd-party CA](./authentication/30-third-party-cas.md) is specified.
 
-#### Create
+#### Create {#create-ott-ca}
 
-##### Edge Management API
+##### Edge Management API {#api-ott-ca}
 
 `POST /edge/management/v1/identities`
+
 ```json
 {
   "name": "test-user10",
@@ -155,15 +163,15 @@ enrollment token. Create a
 
 The name of enrolling clients is controlled by the `identityNameFormat` of the
 [3rd-party CA](./authentication/30-third-party-cas.md).
-The /format supports a number of replacement strings:
+The format supports a number of replacement strings:
 
-- `[caName]` - the OpenZiti `name` of the [3rd-party CA](./authentication/30-third-party-cas.md) that validates the
+- `[caName]`: the OpenZiti `name` of the [3rd-party CA](./authentication/30-third-party-cas.md) that validates the
   enrolling certificate
-- `[caId]` - the OpenZiti `id` of the [3rd-party CA](./authentication/30-third-party-cas.md) that validates the
+- `[caId]`: the OpenZiti `id` of the [3rd-party CA](./authentication/30-third-party-cas.md) that validates the
   enrolling certificate
-- `[commonName]` - the common name of the enrolling certificate
-- `[requestedName]` - clients can submit a requested name during enrollment
-- `[identityId]` - the `id` of the created Identity
+- `[commonName]`: the common name of the enrolling certificate
+- `[requestedName]`: clients can submit a requested name during enrollment
+- `[identityId]`: the `id` of the created Identity
 
 The default format is `[caName]-[commonName]`.
 
@@ -172,17 +180,17 @@ Identity names are unique, and if a collision occurs, incrementing numbers are a
 ### Auto external JWT signer enrollment
 
 [External JWT Signers](./authentication/70-external-jwt-signers.mdx) represent an external IdP that can sign JWTs
-as proof of identity (including OAuth/OIDC servers). Auto Ext-JWT-Signer enrollment allows a client with a JWT from a
-configured [External JWT Signers](./authentication/70-external-jwt-signers.mdx) to enroll without an administrator
-preconfiguring an [Identity](./authentication/80-identities.md) for them.
+as proof of identity (including OAuth/OIDC servers). Auto external JWT signer enrollment allows a client with a JWT
+from a configured [External JWT Signers](./authentication/70-external-jwt-signers.mdx) to enroll without an
+administrator preconfiguring an [Identity](./authentication/80-identities.md) for them.
 
 For this to function, the following must be true:
+
 - the External JWT Signer is configured to validate incoming JWTs
 - the External JWT Signer is enabled
-- the External JWT Signer has a `claimsProperty` set that maps to an id value to use as `externalId` of enrolling 
-    Identities.
-- either the `enrollToCertEnabled` or `enrollToTokenEnabled` are set to `true`
-
+- the External JWT Signer has a `claimsProperty` set that maps to an id value to use as `externalId` of enrolling
+  Identities.
+- either the `enrollToCertEnabled` or `enrollToTokenEnabled` is set to `true`
 
 The [External JWT Signers](./authentication/70-external-jwt-signers.mdx) options `enrollToCertEnabled` and
 `enrollToTokenEnabled` are defined as follows:
@@ -199,30 +207,31 @@ the previously enrolled [Identity](./authentication/80-identities.md) to allow r
 
 #### Enrollment process
 
-In order for Auto External JWT Signer Enrollment to happen, a client must be used that implements the enrollment flow.
+In order for Auto external JWT signer enrollment to happen, a client must be used that implements the enrollment flow.
 This process is similar to External JWT Signer authentication (e.g. OIDC or OAuth).
 
 1. The client queries the public External JWT Signers list on the
    [Edge Client API](@openzitidocs/reference/developer/api/edge-client-api-reference)
+
     ```http
     GET /edge/client/v1/external-jwt-signers
     ```
 
     ```json
     {
-        meta: {...},
-        data: [
+        "meta": {...},
+        "data": [
             {
-                id: "20jgir0ji02",
-                  "name": "Example 1",
-                  "externalAuthUrl": "https://auth.example.com/login",
-                  "clientId": "native",
-                  "scopes": "openid profile email",
-                  "openIdConfigurationUrl": "https://auth.example.com/.well-known/openid-configuration",
-                  "audience": "myAudience",
-                  "targetToken": "ACCESS",
-                  "enrollToCertEnabled": true,
-                  "enrollToTokenEnabled": false,
+                "id": "20jgir0ji02",
+                "name": "Example 1",
+                "externalAuthUrl": "https://auth.example.com/login",
+                "clientId": "native",
+                "scopes": "openid profile email",
+                "openIdConfigurationUrl": "https://auth.example.com/.well-known/openid-configuration",
+                "audience": "myAudience",
+                "targetToken": "ACCESS",
+                "enrollToCertEnabled": true,
+                "enrollToTokenEnabled": false
             },
             ...
         ]
@@ -237,7 +246,6 @@ This process is similar to External JWT Signer authentication (e.g. OIDC or OAut
 
 The client can submit the JWT to the controller for enrollment that results in either certificate-based authentication
 (`enrollToCert` is true) or token-based authentication (`enrollToToken` is true).
-
 
 ##### Certificate enrollment
 
@@ -266,12 +274,13 @@ Authorization: Bearer <jwt from IdP>
 ##### Token enrollment
 
 Token enrollment is a simple request to the controller with the JWT.
+
 ```http
 POST /edge/client/v1/enroll/token
 Authorization: Bearer <jwt from IdP>
 ```
 
-### Client re-Enrollment
+### Client re-enrollment
 
 Clients may request to extend enrollments that generated x509 certificates if the client certificate was issued by
 OpenZiti. If the client's certificate was issued by a [3rd-party CA](./authentication/30-third-party-cas.md), the
