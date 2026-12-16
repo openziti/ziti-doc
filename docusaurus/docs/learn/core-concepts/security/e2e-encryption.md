@@ -1,6 +1,6 @@
 # End-to-end encryption
 
-End-to-end encryption (E2Ee) ensures that data is encrypted at the source and only decrypted by the intended recipient.
+End-to-end encryption (E2EE) ensures that data is encrypted at the source and only decrypted by the intended recipient.
 This ensures that data remains secure even if the underlying transport or physical infrastructure is compromised along
 the communication path.
 
@@ -108,7 +108,7 @@ sequenceDiagram
     participant Bob
 
     rect rgb(240, 240, 240)
-        note over Alice,Bob: [Connection Between Bob and Alice is Established]
+        note over Alice,Bob: [Connection between Bob and Alice is established]
         note over Alice: Alice computes initial session keys<br/>P(Bob)/S(Alice) => RX(Alice),TX(Alice)
         note over Bob: Bob computes initial session keys<br/>P(Alice)/S(Bob) => RX(Bob),TX(Bob)
 
