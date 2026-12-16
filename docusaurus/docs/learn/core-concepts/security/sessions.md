@@ -24,7 +24,7 @@ the authentication system in use:
   in the `zt-session` HTTP header, received from `POST /edge/client|management/v1/authenticate`. Legacy API Sessions
   remain valid as long as they have not timed out (see [Timeout](#timeout) below).
 
-Both token types are also presented in Edge Router connection requests initiated by OpenZiti SDKs.
+Both token types are also presented in router connection requests initiated by OpenZiti SDKs.
 
 An API Session:
 
@@ -220,7 +220,7 @@ The controller maintains a last accessed at timestamp for every legacy API Sessi
 determine whether the timeout has been reached, signaling an API Session removal. Activities that update the
 timestamp include:
 
-- Any maintained edge router connection
+- Any maintained router connection
 - Any valid Edge Client or Edge Management API interaction
 
 The legacy API Session timeout defaults to 30 minutes and can be configured in `edge.api.sessionTimeout` in the
@@ -251,7 +251,7 @@ A client may terminate its own API Session at any time by calling: `DELETE /edge
 A Session represents access to a specific service for dialing or binding. They are scoped to the
 [API session](#api-session) that was used to create them. They are requested from the
 controller by a client through the [Edge Client API](@openzitidocs/reference/developer/api/edge-client-api-reference).
-The result of that request is a security token representing the Session and a list of edge routers that the client
+The result of that request is a security token representing the Session and a list of routers that the client
 may use to dial or bind the target service through.
 
 Sessions are removed when the parent [API Session](authentication/00-auth.md#api-sessions) is removed,

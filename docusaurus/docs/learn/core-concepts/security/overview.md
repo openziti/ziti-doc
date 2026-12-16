@@ -23,19 +23,19 @@ identity authentication and service access:
 - [Service Policy](./authorization/policies/overview.mdx): describes which Identities have access to which Services
   and the Posture Checks that are required to pass for access
 - [Edge Router Policies](./authorization/policies/overview.mdx): describes which Identities have access to which
-  edge routers
+  routers
 - [Posture Checks](authorization/posture-checks/00-overview.md): describes additional environmental state that an
   Identity must have in order to obtain and maintain service access
 - [Posture Queries](authorization/posture-checks/00-overview.md#posture-data): describes a request for
   environmental information from a client
 - [Posture Responses](authorization/posture-checks/00-overview.md#posture-data): a response to a Posture Query
-  provided by a client, submitted to the controller (legacy) or each connected edge router (OIDC)
+  provided by a client, submitted to the controller (legacy) or each connected router (OIDC)
 - [Posture Data](authorization/posture-checks/00-overview.md#posture-data): the current environmental state
   provided via Posture Responses
 - [Authentication Queries](./sessions.md#authentication-queries): additional, secondary, authentication factors
   required after initial, primary, authentication
 
-There is an additional policy type for edge routers:
+There is an additional policy type for routers:
 
 - [Service Edge Router Policies](./authorization/policies/overview.mdx): determines which services can be accessed
   over which routers
@@ -64,18 +64,18 @@ own separate section.
     3. the Posture Checks are converted to Posture Queries with type, pass/fail state, and criteria information
     4. the Services and Posture Queries are returned to the client
     5. (Continuous) the client submits Posture Responses to the controller (legacy sessions) or to each connected
-       edge router (OIDC sessions)
+       router (OIDC sessions)
 4. authorization: the client requests a Session for a specific Service
     1. (Continuous) the Service Policies are consulted for access additionally re-evaluating Posture Checks against the
        current known Posture Data
-    2. the list of Service Edge Router Policies and Edge Router Policies is consulted to provide a valid list of edge
+    2. the list of Service Edge Router Policies and Edge Router Policies is consulted to provide a valid list of
        routers the Session security token may be used on
-    3. a Session security token and edge router list is provided to the client
-5. the client attempts to connect to a target edge router with an API Session security token
-6. the target edge router evaluates the credential
+    3. a Session security token and router list is provided to the client
+5. the client attempts to connect to a target router with an API Session security token
+6. the target router evaluates the credential
 7. the client requests a Service connection with their Session security token
     1. the connection request is verified through Service Edge Router Policies
-8. the edge router coordinates the service connection
+8. the router coordinates the service connection
 
 ## High level concepts
 
@@ -106,8 +106,8 @@ Authentication methods can be configured through [3rd-party CAs](authentication/
 
 ### Authorization
 
-[Authorization](authorization/00-auth.md) in OpenZiti is configured for identities and edge routers. Edge router
-authorization only covers which services can be used over an edge router via Service Edge Router Policies. Identity
+[Authorization](authorization/00-auth.md) in OpenZiti is configured for identities and routers. Router
+authorization only covers which services can be used over a router via Service Edge Router Policies. Identity
 authorization is covered by Service Policies and Edge Router Policies.
 
 All policies in OpenZiti are represented by a robust
@@ -121,6 +121,6 @@ are documented in the [Policies](./authorization/policies/overview.mdx) section.
 Additionally, Service Policies can require additional environmental states to be satisfied by Posture Checks.
 Posture Checks evaluate Posture Data. Posture Data is environmental state collected by the client and submitted as
 Posture Responses. For legacy sessions posture evaluation occurs at the controller and for OIDC sessions it occurs
-at each edge router. More can be found in the [Posture Checks](authorization/posture-checks/00-overview.md) section.
+at each router. More can be found in the [Posture Checks](authorization/posture-checks/00-overview.md) section.
 
 Read more in the [Authorization](authorization/00-auth.md) section.
