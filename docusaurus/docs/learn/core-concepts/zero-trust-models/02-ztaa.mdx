@@ -10,16 +10,21 @@ import Share43Md from './share/_app_to_router_b_deploy.mdx';
 import Share23Md from './share/_app_to_host_c_deploy.mdx';
 import Share13Md from './share/_app_to_host_a_deploy.mdx';
 
-This article describes the various edge deployments of ZiTi App Access. In all cases, the Controller and at least 2 Public Edge Routers are to be deployed for redundancy. The Ziti Fabric connections are established between all Edge Routers but not Clients/SDKs. The Public Edge Routers would provide connection between Private Edge Routers and/or Clients/SDKs.
+This article describes the various edge deployments of Ziti App Access. In all cases, the Controller and at least
+2 Public Edge Routers are to be deployed for redundancy. The Ziti Fabric connections are established between all
+Edge Routers but not Clients/SDKs. The Public Edge Routers would provide connection between Private Edge Routers
+and/or Clients/SDKs.
 
 :::note
 
-- *Recommended configuration deployment of Public Edge Routers is to have only Ziti Edge enabled and of Private Edge Routers is to have Ziti Edge enabled with Tunnel option being required for cases where the zero trust domain ends at the private edge router.*
+- *Recommended configuration deployment of Public Edge Routers is to have only Ziti Edge enabled and of Private
+  Edge Routers is to have Ziti Edge enabled with Tunnel option being required for cases where the zero trust
+  domain ends at the private edge router.*
 
 - *Acronyms used in this article:*
-  - *ZDE - Ziti Desktop Edge*
-  - *ZME - Ziti Mobile Edge*
-  - *ZET - Ziti Edge Tunnel*
+  - *ZDE: Ziti Desktop Edge*
+  - *ZME: Ziti Mobile Edge*
+  - *ZET: Ziti Edge Tunnel*
 :::
 
 &nbsp;
@@ -37,7 +42,7 @@ This article describes the various edge deployments of ZiTi App Access. In all c
     &nbsp;
 
     :::tip[Advantages]
-    - Application to Application Encryption 
+    - Application to Application Encryption
     - No additional routing needed
     - No additional DNS entries needed
     :::
@@ -57,14 +62,14 @@ This article describes the various edge deployments of ZiTi App Access. In all c
     ![image](/img/deployment-architecture/app_to_app_b_deploy.png)
 
     :::info[Details]
-    - Client is SDK integrated
-    - Application is SDK integrated
+    - Client is SDK integrated.
+    - Application is SDK integrated.
     :::
 
     &nbsp;
 
     :::tip[Advantages]
-    - Application to Application Encryption 
+    - Application to Application Encryption
     - No additional routing needed
     - No additional DNS entries needed
     :::
@@ -80,25 +85,25 @@ This article describes the various edge deployments of ZiTi App Access. In all c
     ---
 1. **Application to Application C Deployment**
     &nbsp;
-    
+
     ![image](/img/deployment-architecture/app_to_app_c_deploy.png)
 
     :::info[Details]
-    - Client is SDK integrated
+    - Client is SDK integrated.
     - Application is SDK integrated.
     :::
 
     &nbsp;
-    
+
     :::tip[Advantages]
-    - No need to deploy private edge routers
-    - Application to Application Encryption 
+    - No need to deploy private routers
+    - Application to Application Encryption
     - No additional routing needed
     - No additional DNS entries needed
     :::
 
     &nbsp;
-        
+
     :::caution[Things to consider while deciding]
     - Fabric is not extended into application network
     - SDK and Application source code availability
@@ -122,15 +127,15 @@ This article describes the various edge deployments of ZiTi App Access. In all c
 
     &nbsp;
 
-    --- 
+    ---
 1. **Application to Host C Deployment**
-    &nbsp; 
+    &nbsp;
 
     <Share23Md />
-    
+
     &nbsp;
- 
-    ---    
+
+    ---
 1. **Application to Router A Deployment**
     &nbsp;
 
@@ -138,10 +143,8 @@ This article describes the various edge deployments of ZiTi App Access. In all c
 
     &nbsp;
 
-    --- 
+    ---
 1. **Application to Router B Deployment**
     &nbsp;
 
     <Share43Md />
-
-
