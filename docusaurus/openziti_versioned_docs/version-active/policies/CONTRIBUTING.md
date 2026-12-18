@@ -94,8 +94,9 @@ then sign by posting this exact comment on the pull request:
 I have read the CLA Document and I hereby sign the CLA
 ```
 
-The bot records your signature and the check passes. One signature covers every NetFoundry, OpenZiti, and
-OpenZiti-Test-Kitchen repository. Submitting an issue does not require a CLA.
+The bot records your signature publicly in the [netfoundry/cla][signatures] repository and the check passes. One
+signature covers every NetFoundry, OpenZiti, and OpenZiti-Test-Kitchen repository. Submitting an issue does not
+require a CLA.
 
 If the repository has no CLA bot for some reason, or if you prefer email, sign the
 [Individual Contributor License Agreement][icla] and email it to [cla@netfoundry.io](mailto:cla@netfoundry.io) with
@@ -109,6 +110,7 @@ Please allow a few business days for us to process an emailed CLA. NetFoundry pl
 will not be used in any way.
 
 [icla]: https://github.com/netfoundry/cla/raw/main/v1.1/NetFoundry-ICLA-v1.1.pdf
+[signatures]: https://github.com/netfoundry/cla/blob/main/v1.1/cla.json
 
 ### Contributing
 
