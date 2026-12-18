@@ -86,16 +86,29 @@ signing. This summary is not legal advice
 
 ### Submitting the CLA
 
-In order to have a CLA on file you must download the CLA and sign it. If you are an individual you can download
-the [Individual Contributor License Agreement](/policies/NetFoundry-ICLA.pdf). For contributors contributing on behalf
-of a corporation there exists a [Corporate Contributor License Agreement](/policies/NetFoundry-CCLA.pdf). Once signed
-you will send the CLA to [cla@netfoundry.io](mailto:cla@netfoundry.io). We will process your request and add you as a
-contributor to the project. Note that submitting an issue does not require a CLA be signed. You also will only have to
-sign a single CLA regardless of which repository you are contributing to.
+Individual contributors sign the CLA once. A CLA bot should check each pull request from an external contributor. If you
+have not signed yet, the bot posts a comment that links the [Individual Contributor License Agreement][icla]. Read it,
+then sign by posting this exact comment on the pull request:
 
-After being submitted please allow for a few business days for us to process your CLA submission. You will be notified
-by email of your acceptance and the provided GitHub id will be added as a contributor. NetFoundry pledges that any
-personal information will not be used in any way.
+```text
+I have read the CLA Document and I hereby sign the CLA
+```
+
+The bot records your signature and the check passes. One signature covers every NetFoundry, OpenZiti, and
+OpenZiti-Test-Kitchen repository. Submitting an issue does not require a CLA.
+
+If the repository has no CLA bot for some reason, or if you prefer email, sign the
+[Individual Contributor License Agreement][icla] and email it to [cla@netfoundry.io](mailto:cla@netfoundry.io) with
+your GitHub id.
+
+For contributors contributing on behalf of a corporation there exists a
+[Corporate Contributor License Agreement](/policies/NetFoundry-CCLA.pdf). An authorized representative signs it and
+emails it to [cla@netfoundry.io](mailto:cla@netfoundry.io) with the GitHub ids of the employees it covers.
+
+Please allow a few business days for us to process an emailed CLA. NetFoundry pledges that any personal information
+will not be used in any way.
+
+[icla]: https://github.com/netfoundry/cla/raw/main/v1.1/NetFoundry-ICLA-v1.1.pdf
 
 ### Contributing
 
