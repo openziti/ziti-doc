@@ -24,6 +24,9 @@ const MASK_SELECTORS = [
   "video",
   ".asciinema-player",
   "canvas", // echarts renders to canvas
+  // The navbar's "Star OpenZiti on GitHub" count. react-github-btn renders it in a shadow
+  // root, not an iframe, so "iframe" above misses it and the live count fails the compare.
+  '[class*="starUsRoot"] > span:last-child',
   "[data-vrt-mask]", // escape hatch: add this attribute to anything else that flaps
 ];
 
@@ -45,6 +48,25 @@ async function autoScroll(page: Page): Promise<void> {
     });
   });
   await page.evaluate(() => window.scrollTo(0, 0));
+}
+
+// A full-page capture renders at a viewport as tall as the page. The doc sidebar is sticky and
+// sized to the viewport, so the page grows once the viewport does: the controller deploy guide
+// measures 8515px at 800px tall and 8547px at 8515px tall. Each capture then measures a different
+// height from the last, and toHaveScreenshot never gets two identical frames. Growing the viewport
+// first, until the height stops moving, lets every capture find the page at its final size.
+async function growViewportToPage(page: Page): Promise<void> {
+  const width = page.viewportSize()?.width ?? 1280;
+  let height = 0;
+  for (let i = 0; i < 5; i++) {
+    const h = await page.evaluate(() => document.documentElement.scrollHeight);
+    if (h === height) {
+      return;
+    }
+    height = h;
+    await page.setViewportSize({ width, height });
+    await page.waitForTimeout(250);
+  }
 }
 
 for (const pageDef of PAGES) {
@@ -115,10 +137,15 @@ for (const pageDef of PAGES) {
     // fetches and renders its spec). Give them a moment to reach a steady frame.
     await page.waitForTimeout(1000);
 
+    const fullPage = pageDef.fullPage ?? true;
+    if (fullPage) {
+      await growViewportToPage(page);
+    }
+
     const masks = MASK_SELECTORS.map((s) => page.locator(s));
 
     await expect(page).toHaveScreenshot(`${pageDef.id}.png`, {
-      fullPage: pageDef.fullPage ?? true,
+      fullPage,
       mask: masks,
       maxDiffPixelRatio: 0.01,
     });
