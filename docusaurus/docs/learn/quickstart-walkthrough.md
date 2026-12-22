@@ -54,7 +54,7 @@ sections. The following image represents the overall PKI architecture.
 The latest tunnelers require full and complete PKIs, not arbitrary trust anchors. Therefore, the root and intermediate
 CAs must be added to the CA bundle. Additionally, the file is copied for the Edge/API CA bundle.
 
-```bash
+```
 cat "${ZITI_PKI}/my.root.ca/certs/my.root.ca.cert" > "${ZITI_PKI}/${ZITI_NETWORK}-network-components/cas.pem"
 cat "${ZITI_PKI}/my.root.ca/certs/intermediate.from.external.ca.cert" >> "${ZITI_PKI}/${ZITI_NETWORK}-network-components/cas.pem"
 cp "${ZITI_PKI}/${ZITI_NETWORK}-network-components/cas.pem" "${ZITI_PKI}/${ZITI_NETWORK}-edge/edge.cas.pem"
@@ -117,7 +117,7 @@ It is highly recommended to use DNS over IP, as this is a one-time setup. If you
 useless.
 :::
 
-```bash
+```
 export EXTERNAL_DNS="acme.example.com"
 export EXTERNAL_IP="$(curl -s eth0.me)"
 export ZITI_CTRL_EDGE_IP_OVERRIDE="${EXTERNAL_IP}"
