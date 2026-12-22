@@ -50,25 +50,6 @@ async function autoScroll(page: Page): Promise<void> {
   await page.evaluate(() => window.scrollTo(0, 0));
 }
 
-// A full-page capture renders at a viewport as tall as the page. The doc sidebar is sticky and
-// sized to the viewport, so the page grows once the viewport does: the controller deploy guide
-// measures 8515px at 800px tall and 8547px at 8515px tall. Each capture then measures a different
-// height from the last, and toHaveScreenshot never gets two identical frames. Growing the viewport
-// first, until the height stops moving, lets every capture find the page at its final size.
-async function growViewportToPage(page: Page): Promise<void> {
-  const width = page.viewportSize()?.width ?? 1280;
-  let height = 0;
-  for (let i = 0; i < 5; i++) {
-    const h = await page.evaluate(() => document.documentElement.scrollHeight);
-    if (h === height) {
-      return;
-    }
-    height = h;
-    await page.setViewportSize({ width, height });
-    await page.waitForTimeout(250);
-  }
-}
-
 for (const pageDef of PAGES) {
   test(pageDef.id, async ({ page }, testInfo) => {
     const theme = (testInfo.project.metadata as { theme: "light" | "dark" }).theme;
@@ -137,14 +118,22 @@ for (const pageDef of PAGES) {
     // fetches and renders its spec). Give them a moment to reach a steady frame.
     await page.waitForTimeout(1000);
 
+    // Playwright measures a full-page capture at the test viewport, then renders it at a viewport
+    // as tall as the page, where the site's max-height media queries no longer apply. On long
+    // pages the first capture therefore comes out cut short (the blog post at 5772px, not 5851px);
+    // after it the page keeps its taller layout. One capture up front absorbs that, so the
+    // assertion's frames all see the same page.
     const fullPage = pageDef.fullPage ?? true;
     if (fullPage) {
-      await growViewportToPage(page);
+      await page.screenshot({ fullPage: true });
     }
 
     const masks = MASK_SELECTORS.map((s) => page.locator(s));
 
     await expect(page).toHaveScreenshot(`${pageDef.id}.png`, {
+      // The config's toHaveScreenshot.timeout is not an option there, so without this the
+      // assertion has only expect's 5s default, too short for two captures of a long page.
+      timeout: 20000,
       fullPage,
       mask: masks,
       maxDiffPixelRatio: 0.01,
