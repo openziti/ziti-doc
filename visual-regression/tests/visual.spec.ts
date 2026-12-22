@@ -24,6 +24,9 @@ const MASK_SELECTORS = [
   "video",
   ".asciinema-player",
   "canvas", // echarts renders to canvas
+  // The navbar's "Star OpenZiti on GitHub" count. react-github-btn renders it in a shadow
+  // root, not an iframe, so "iframe" above misses it and the live count fails the compare.
+  '[class*="starUsRoot"] > span:last-child',
   "[data-vrt-mask]", // escape hatch: add this attribute to anything else that flaps
 ];
 
@@ -115,10 +118,23 @@ for (const pageDef of PAGES) {
     // fetches and renders its spec). Give them a moment to reach a steady frame.
     await page.waitForTimeout(1000);
 
+    // Playwright measures a full-page capture at the test viewport, then renders it at a viewport
+    // as tall as the page, where the site's max-height media queries no longer apply. On long
+    // pages the first capture therefore comes out cut short (the blog post at 5772px, not 5851px);
+    // after it the page keeps its taller layout. One capture up front absorbs that, so the
+    // assertion's frames all see the same page.
+    const fullPage = pageDef.fullPage ?? true;
+    if (fullPage) {
+      await page.screenshot({ fullPage: true });
+    }
+
     const masks = MASK_SELECTORS.map((s) => page.locator(s));
 
     await expect(page).toHaveScreenshot(`${pageDef.id}.png`, {
-      fullPage: pageDef.fullPage ?? true,
+      // The config's toHaveScreenshot.timeout is not an option there, so without this the
+      // assertion has only expect's 5s default, too short for two captures of a long page.
+      timeout: 20000,
+      fullPage,
       mask: masks,
       maxDiffPixelRatio: 0.01,
     });

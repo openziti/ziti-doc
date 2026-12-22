@@ -1,0 +1,11 @@
+# NetFoundry Preview reads this file at each pull request's commit. The build itself is set on the
+# project in NetFoundry Preview; this file only names the CI report to serve beside the preview.
+# Reference: https://github.com/openziti-test-kitchen/docpreview/blob/main/www/docs/reference/repo-config.md#reports
+
+reports:
+  # When visual-regression fails on a pull request, the dashboard and the preview comment link the
+  # Playwright report, so nobody has to download and unzip the artifact to see the diff.
+  - workflow: visual-regression.yml
+    artifact: visual-regression-report
+    dir: playwright-report
+    title: Visual diff
