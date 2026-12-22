@@ -65,4 +65,4 @@ intact.
 > a trusted human is using the device at that time: human + device.
 
 [Click here to learn more or to configure an external jwt signer for OIDC-based
-authentication](@openzitidocs/reference/oidc-reference)
+authentication](@openzitidocs/reference/oidc-reference).
